@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Godwill AGBOMENOU — 19 Years of Growth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cinzel:wght@400;600;900&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+/* ============================================================  RESET & VARIABLES  */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#0a0705; --paper:#f4ede0; --ivory:#faf6ef;
+  --gold:#b8860b; --gold-lt:#d4a843; --gold-pale:#f0d080;
+  --ember:#c44b2a; --sage:#4a7c59; --dust:#8c7b6a;
+  --fd:'Playfair Display',Georgia,serif;
+  --fc:'Cinzel',serif; --fm:'DM Mono',monospace;
+  --flip-dur:1.15s;
+  --flip-ease:cubic-bezier(.645,.045,.355,1);
+}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--ink);}
+body{font-family:var(--fd);color:var(--paper);perspective:2400px;perspective-origin:50% 50%;}
+
+/* grain cinéma */
+body::after{
+  content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size:300px;opacity:.03;mix-blend-mode:overlay;
+}
+
+/* ============================================================  INTRO  */
+#intro{position:fixed;inset:0;z-index:5000;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.i-epigraph{font-family:var(--fd);font-style:italic;font-weight:400;font-size:clamp(.95rem,2.2vw,1.5rem);color:rgba(244,237,224,.5);letter-spacing:.07em;text-align:center;opacity:0;}
+.i-rule{width:0;height:1px;background:var(--gold);margin:1.8rem auto;opacity:0;}
+.i-title{font-family:var(--fc);font-weight:900;font-size:clamp(3.5rem,13vw,9.5rem);letter-spacing:.12em;line-height:.9;color:var(--ivory);text-align:center;opacity:0;}
+.i-sub{font-family:var(--fc);font-weight:400;font-size:clamp(.75rem,1.8vw,1.2rem);letter-spacing:.55em;text-transform:uppercase;color:var(--gold);margin-top:1rem;opacity:0;}
+
+/* ============================================================  BOOK STAGE  */
+#book-stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;transform-style:preserve-3d;}
+#book{position:relative;width:min(94vw,1080px);height:min(92vh,680px);transform-style:preserve-3d;filter:drop-shadow(0 30px 80px rgba(0,0,0,.85));}
+
+/* ============================================================  PAGES  */
+.page{
+  position:absolute;inset:0;transform-style:preserve-3d;
+  transform-origin:left center;backface-visibility:hidden;
+  border-radius:2px 6px 6px 2px;overflow:hidden;
+  opacity:0;pointer-events:none;z-index:0;will-change:transform,opacity;
+}
+.page.active{opacity:1;pointer-events:auto;z-index:10;}
+@keyframes flipOut{0%{transform:rotateY(0deg);opacity:1}45%{transform:rotateY(-92deg);opacity:.6}100%{transform:rotateY(-180deg);opacity:0}}
+@keyframes flipIn{0%{transform:rotateY(180deg);opacity:0}55%{transform:rotateY(88deg);opacity:.6}100%{transform:rotateY(0deg);opacity:1}}
+.page.flip-out{animation:flipOut var(--flip-dur) var(--flip-ease) forwards;z-index:20;}
+.page.flip-in{animation:flipIn var(--flip-dur) var(--flip-ease) forwards;z-index:15;}
+.page::before{content:'';position:absolute;top:0;left:0;width:28px;height:100%;background:linear-gradient(to right,rgba(0,0,0,.55) 0%,rgba(0,0,0,.18) 60%,transparent 100%);z-index:10;pointer-events:none;}
+
+/* ============================================================  PAGE VISUEL  */
+.pg-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 7s ease;}
+.page.active .pg-bg{transform:scale(1.06);}
+.pg-tint{position:absolute;inset:0;background:linear-gradient(135deg,rgba(10,7,5,.9) 0%,rgba(10,7,5,.52) 50%,rgba(10,7,5,.82) 100%);}
+.pg-spine{position:absolute;top:0;left:50%;width:1px;height:100%;background:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.45) 20%,rgba(0,0,0,.65) 50%,rgba(0,0,0,.45) 80%,transparent 100%);z-index:5;pointer-events:none;}
+.pg-content{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(2rem,5vw,5rem) clamp(2rem,6vw,6rem);text-align:center;}
+.pg-ghost{position:absolute;font-family:var(--fc);font-weight:900;font-size:clamp(9rem,26vw,20rem);color:transparent;-webkit-text-stroke:1px rgba(184,134,11,.1);line-height:1;bottom:-1.5rem;right:1.5rem;pointer-events:none;z-index:2;user-select:none;}
+
+/* ============================================================  TYPO PAGES  */
+.pg-label{font-family:var(--fm);font-size:.68rem;letter-spacing:.35em;color:var(--gold);text-transform:uppercase;margin-bottom:1.4rem;opacity:.75;}
+.pg-title{font-family:var(--fc);font-weight:900;font-size:clamp(2rem,6.5vw,5rem);letter-spacing:.05em;line-height:.95;color:var(--ivory);text-shadow:0 2px 40px rgba(0,0,0,.7);margin-bottom:1.4rem;}
+.pg-rule{width:50px;height:1px;background:var(--gold);margin:.2rem auto 1.4rem;position:relative;}
+.pg-rule::before,.pg-rule::after{content:'◆';position:absolute;font-size:.38rem;color:var(--gold);top:50%;transform:translateY(-50%);}
+.pg-rule::before{left:-11px;}.pg-rule::after{right:-11px;}
+.pg-body{font-family:var(--fd);font-style:italic;font-size:clamp(.95rem,2vw,1.28rem);font-weight:400;line-height:1.8;color:rgba(244,237,224,.72);max-width:540px;}
+
+/* ============================================================  ANIMATIONS ENTRÉE CONTENU  */
+.pg-content > *{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;}
+.page.active .pg-content > *{opacity:1;transform:translateY(0);}
+.page.active .pg-content > *:nth-child(1){transition-delay:.25s;}
+.page.active .pg-content > *:nth-child(2){transition-delay:.4s;}
+.page.active .pg-content > *:nth-child(3){transition-delay:.55s;}
+.page.active .pg-content > *:nth-child(4){transition-delay:.7s;}
+.page.active .pg-content > *:nth-child(5){transition-delay:.85s;}
+.page.active .pg-content > *:nth-child(6){transition-delay:1s;}
+.pg-ghost,.pg-tint,.pg-bg,.pg-spine,.blueprint-bg{opacity:1!important;transform:none!important;transition:none!important;}
+
+/* ============================================================  CHAP 1 — Lumière traversante  */
+.light-sweep{
+  position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:linear-gradient(105deg,transparent 0%,rgba(255,220,120,.06) 40%,rgba(255,220,120,.12) 50%,rgba(255,220,120,.06) 60%,transparent 100%);
+  background-size:200% 100%;
+  background-position:200% 0;
+  transition:none;
+}
+.page.active .light-sweep{
+  animation:lightSweep 3.5s ease forwards;
+  animation-delay:.3s;
+}
+@keyframes lightSweep{
+  0%{background-position:200% 0;opacity:0}
+  10%{opacity:1}
+  100%{background-position:-200% 0;opacity:0}
+}
+
+/* CHAP 1 — texte en 3 lignes respirées */
+.breath-line{
+  font-family:var(--fd);font-style:italic;
+  font-size:clamp(.95rem,1.9vw,1.22rem);
+  color:rgba(244,237,224,.65);
+  line-height:1;margin:.18rem 0;
+  opacity:0;transform:translateY(14px);
+  transition:opacity .9s ease,transform .9s ease;
+}
+.page.active .breath-line:nth-child(1){opacity:1;transform:none;transition-delay:.6s;}
+.page.active .breath-line:nth-child(2){opacity:1;transform:none;transition-delay:1.4s;}
+.page.active .breath-line:nth-child(3){opacity:1;transform:none;transition-delay:2.2s;}
+
+/* ============================================================  CHAP 2 — Typewriter  */
+.typewriter-wrap{position:relative;display:inline-block;min-height:2rem;}
+.typewriter{
+  font-family:var(--fd);font-style:italic;
+  font-size:clamp(.95rem,2vw,1.28rem);
+  color:rgba(244,237,224,.72);
+  white-space:nowrap;overflow:hidden;
+  width:0;
+  border-right:2px solid var(--gold);
+}
+.page.active .typewriter{
+  animation:twType 2.4s steps(52,end) .7s forwards,
+            twBlink .75s step-end 3.1s 3;
+}
+@keyframes twType{from{width:0}to{width:100%}}
+@keyframes twBlink{50%{border-color:transparent}}
+
+/* Icône clé dorée chap 2 */
+.key-icon{
+  display:flex;align-items:center;justify-content:center;
+  margin-top:1.2rem;opacity:0;
+  transition:opacity .8s ease;transition-delay:3.2s;
+}
+.page.active .key-icon{opacity:1;}
+.key-icon svg{filter:drop-shadow(0 0 8px rgba(184,134,11,.6));}
+
+/* ============================================================  CHAP 3 — Piano + portée  */
+.piano-wrap{display:flex;align-items:flex-end;gap:2px;margin-top:1.5rem;filter:drop-shadow(0 6px 24px rgba(0,0,0,.8));}
+.pk-w{width:clamp(16px,2.2vw,28px);height:clamp(55px,9vw,105px);background:linear-gradient(180deg,#f5f0e8,#ccc5b5);border-radius:0 0 5px 5px;}
+.pk-b{width:clamp(10px,1.6vw,20px);height:clamp(36px,6vw,68px);background:linear-gradient(180deg,#1a1a1a,#0a0a0a);border-radius:0 0 4px 4px;margin:0 clamp(-5px,-.9vw,-10px);z-index:2;position:relative;}
+
+/* Portée musicale */
+.staff{
+  position:relative;width:min(400px,70vw);height:44px;
+  margin-top:1.2rem;
+}
+.staff-line{
+  position:absolute;left:0;right:0;height:1px;
+  background:rgba(244,237,224,.18);
+}
+.staff-line:nth-child(1){top:4px}.staff-line:nth-child(2){top:14px}
+.staff-line:nth-child(3){top:24px}.staff-line:nth-child(4){top:34px}
+.staff-line:nth-child(5){top:44px}
+.note{
+  position:absolute;
+  width:10px;height:10px;border-radius:50%;
+  background:var(--gold-lt);
+  opacity:0;transform:translateY(8px);
+  transition:opacity .4s ease,transform .4s ease;
+}
+/* notes positionnées sur la portée */
+.note:nth-child(6) {left:8%;top:28px;}
+.note:nth-child(7) {left:22%;top:18px;}
+.note:nth-child(8) {left:36%;top:8px;}
+.note:nth-child(9) {left:50%;top:22px;}
+.note:nth-child(10){left:64%;top:12px;}
+.note:nth-child(11){left:78%;top:30px;}
+.note.visible{opacity:1;transform:translateY(0);}
+
+/* ============================================================  CHAP 4 — Questions en cycle  */
+.q-stage{
+  position:relative;
+  min-height:clamp(3rem,8vw,5rem);
+  margin-top:.8rem;
+  width:100%;max-width:540px;
+}
+.q-item{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--fd);font-style:italic;
+  font-size:clamp(1.1rem,3vw,1.8rem);
+  color:rgba(244,237,224,.75);
+  opacity:0;transition:opacity .6s ease;
+  pointer-events:none;
+}
+.q-item.q-active{opacity:1;}
+
+/* ============================================================  CHAP 5 — Règle animée + laurier  */
+.pg-rule-anim{
+  height:1px;margin:.2rem auto 1.4rem;
+  position:relative;background:var(--sage);
+  width:0;transition:width 1.2s cubic-bezier(.19,1,.22,1);transition-delay:.55s;
+}
+.page.active .pg-rule-anim{width:50px;}
+.pg-rule-anim::before,.pg-rule-anim::after{content:'◆';position:absolute;font-size:.38rem;color:var(--sage);top:50%;transform:translateY(-50%);}
+.pg-rule-anim::before{left:-11px;}.pg-rule-anim::after{right:-11px;}
+
+.laurier{
+  margin-top:1.2rem;opacity:0;transform:scale(.8);
+  transition:opacity .8s ease,transform .8s cubic-bezier(.19,1,.22,1);transition-delay:1.8s;
+}
+.page.active .laurier{opacity:.6;transform:scale(1);}
+
+/* ============================================================  CHAP 6 — Terminal + curseur  */
+.code-terminal{
+  background:rgba(8,6,4,.88);border:1px solid rgba(184,134,11,.22);border-radius:8px;
+  padding:1.4rem 1.8rem;font-family:var(--fm);text-align:left;max-width:420px;
+  margin:1.5rem auto 0;backdrop-filter:blur(24px);
+  box-shadow:0 30px 60px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.04);
+}
+.term-bar{display:flex;gap:5px;margin-bottom:1rem;}
+.tdot{width:9px;height:9px;border-radius:50%;}
+.td-r{background:#ff5f57;}.td-y{background:#febc2e;}.td-g{background:#28c840;}
+.cl{font-size:clamp(.72rem,1.3vw,.88rem);margin:.28rem 0;opacity:0;}
+.ck{color:#cc99cd;}.cv{color:#79c0ff;}.cs{color:#a5d6ff;}
+.cg{color:#5c6370;font-style:italic;}.cp{color:#cdd9e5;}
+.cursor{
+  display:inline-block;width:7px;height:.88rem;
+  background:var(--gold-lt);vertical-align:middle;
+  opacity:0;margin-left:3px;
+  animation:cursorBlink 1s step-end infinite;
+}
+@keyframes cursorBlink{50%{opacity:0}}
+.code-footer{
+  font-family:var(--fd);font-style:italic;
+  font-size:clamp(.8rem,1.5vw,1rem);
+  color:rgba(244,237,224,.4);
+  margin-top:1rem;opacity:0;
+  transition:opacity .8s ease;transition-delay:2.4s;
+}
+.page.active .code-footer{opacity:1;}
+
+/* ============================================================  CHAP 7 — Diplôme + sceau  */
+.diploma{
+  border:1px solid rgba(184,134,11,.4);padding:2rem 3rem;
+  display:inline-block;position:relative;margin-top:.5rem;
+}
+/* coins : dessinés en CSS */
+.diploma-corner{
+  position:absolute;width:14px;height:14px;
+  border:0px solid var(--gold);transition:border-width .4s ease;
+}
+.dc-tl{top:-1px;left:-1px;border-top-width:0;border-left-width:0;}
+.dc-br{bottom:-1px;right:-1px;border-bottom-width:0;border-right-width:0;}
+.page.active .dc-tl{border-top-width:1.5px;border-left-width:1.5px;transition-delay:.6s;}
+.page.active .dc-br{border-bottom-width:1.5px;border-right-width:1.5px;transition-delay:.6s;}
+
+.diploma-seal{
+  position:absolute;bottom:-18px;right:-18px;
+  width:36px;height:36px;
+  opacity:0;transform:scale(0) rotate(-20deg);
+  transition:opacity .5s ease,transform .5s cubic-bezier(.19,1,.22,1);
+  transition-delay:1.6s;
+}
+.page.active .diploma-seal{opacity:1;transform:scale(1) rotate(0deg);}
+
+/* ============================================================  CHAP 8 — Blueprint lignes animées  */
+.blueprint-bg{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(79,120,200,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(79,120,200,.05) 1px,transparent 1px);
+  background-size:44px 44px;pointer-events:none;z-index:1;
+}
+.bp-line{
+  position:absolute;background:rgba(79,120,200,.35);
+  opacity:0;transition:opacity .3s ease;
+}
+.bp-line.bl-h{height:1px;width:0;transition:width 1s ease,opacity .3s ease;}
+.bp-line.bl-v{width:1px;height:0;transition:height 1s ease,opacity .3s ease;}
+.page.active .bp-line{opacity:1;}
+.page.active .bl-h{width:clamp(80px,20vw,200px);}
+.page.active .bl-v{height:clamp(50px,12vh,120px);}
+
+/* ============================================================  CHAP 9 — Badges illuminés  */
+.badges{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center;margin-top:1.5rem;}
+.badge{
+  font-family:var(--fm);font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold-lt);border:1px solid rgba(184,134,11,.38);
+  padding:.5rem 1.5rem;border-radius:100px;
+  background:rgba(184,134,11,.06);backdrop-filter:blur(8px);
+  transition:background .5s,color .5s,border-color .5s,box-shadow .5s;
+}
+.badge.lit{background:rgba(184,134,11,.2);border-color:var(--gold);box-shadow:0 0 16px rgba(184,134,11,.35);}
+.badge:hover{background:var(--gold);color:var(--ink);border-color:var(--gold);}
+
+/* ============================================================  CHAP 10 — Finale  */
+.finale-num{
+  font-family:var(--fc);font-weight:900;font-size:clamp(5.5rem,20vw,14rem);
+  letter-spacing:.06em;line-height:.88;color:transparent;
+  -webkit-text-stroke:1px var(--gold);position:relative;display:inline-block;
+}
+.finale-num::after{
+  content:attr(data-t);position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--gold-lt),var(--gold),var(--gold-pale));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  clip-path:inset(0 100% 0 0);
+  transition:clip-path 2s cubic-bezier(.19,1,.22,1);
+}
+.finale-num.lit::after{clip-path:inset(0 0% 0 0);}
+.finale-word{font-family:var(--fc);font-size:clamp(.9rem,2.8vw,1.9rem);letter-spacing:.3em;color:var(--ivory);margin-top:.5rem;}
+.finale-quote{font-family:var(--fd);font-style:italic;font-size:clamp(.9rem,1.8vw,1.2rem);color:rgba(244,237,224,.55);margin-top:1rem;}
+
+/* ============================================================  HUD  */
+#hud{position:fixed;bottom:0;left:0;right:0;z-index:4000;pointer-events:none;opacity:0;transition:opacity .6s;}
+#hud.on{opacity:1;}
+#timer-track{width:100%;height:2px;background:rgba(244,237,224,.07);}
+#timer-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--gold-lt));box-shadow:0 0 10px var(--gold);will-change:width;}
+#ch-counter{position:fixed;top:1.8rem;right:2rem;font-family:var(--fm);font-size:.65rem;letter-spacing:.28em;color:rgba(184,134,11,.5);z-index:4000;opacity:0;transition:opacity .6s;}
+#ch-counter.on{opacity:1;}
+#flip-label{position:fixed;bottom:1.6rem;left:50%;transform:translateX(-50%);font-family:var(--fm);font-size:.55rem;letter-spacing:.22em;color:rgba(184,134,11,.3);z-index:4000;pointer-events:none;white-space:nowrap;}
+
+/* ============================================================  POST-FILM  */
+#post-film{position:fixed;inset:0;z-index:3000;background:var(--ink);display:none;overflow-y:auto;-ms-overflow-style:none;scrollbar-width:none;}
+#post-film::-webkit-scrollbar{display:none;}
+#post-film.on{display:block;}
+.pf{max-width:1020px;margin:0 auto;padding:6rem 2rem 5rem;}
+.pf-lbl{font-family:var(--fm);font-size:.62rem;letter-spacing:.35em;color:var(--gold);text-transform:uppercase;margin-bottom:.5rem;opacity:.7;}
+.pf-h{font-family:var(--fc);font-weight:900;font-size:clamp(1.8rem,5.5vw,4rem);color:var(--ivory);margin-bottom:2.5rem;line-height:1;}
+.g-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:7px;margin-bottom:5rem;}
+.g-item{aspect-ratio:1;overflow:hidden;border-radius:3px;background:#16110c;}
+.g-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.25,.46,.45,.94);}
+.g-item:hover img{transform:scale(1.09);}
+.g-ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;color:rgba(244,237,224,.13);font-family:var(--fm);font-size:.58rem;letter-spacing:.1em;}
+.pf-form{max-width:500px;margin-top:.5rem;}
+.pf-inp{background:transparent;border:none;border-bottom:1px solid rgba(244,237,224,.18);font-family:var(--fd);font-style:italic;font-size:1.15rem;padding:.75rem 0;color:var(--paper);width:100%;outline:none;transition:border-color .3s;}
+.pf-inp::placeholder{color:rgba(244,237,224,.28);}
+.pf-inp:focus{border-color:var(--gold);}
+.pf-btn{background:transparent;border:1px solid rgba(184,134,11,.45);color:var(--gold-lt);font-family:var(--fm);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;padding:.65rem 1.8rem;border-radius:100px;cursor:pointer;margin-top:1.1rem;transition:all .35s;}
+.pf-btn:hover{background:var(--gold);color:var(--ink);border-color:var(--gold);}
+.pf-res{display:none;margin-top:1.4rem;border-left:2px solid var(--gold);padding-left:1.2rem;}
+.pf-res p{font-family:var(--fd);font-style:italic;font-size:1.05rem;color:rgba(244,237,224,.72);margin:.38rem 0;}
+.pf-footer{margin-top:4rem;padding-top:3rem;border-top:1px solid rgba(244,237,224,.07);text-align:center;}
+.pf-name{font-family:var(--fc);font-weight:900;font-size:clamp(1.4rem,4.5vw,3rem);letter-spacing:.1em;color:transparent;-webkit-text-stroke:1px rgba(184,134,11,.32);margin-bottom:.35rem;}
+.pf-tag{font-family:var(--fd);font-style:italic;font-size:.95rem;color:rgba(244,237,224,.3);margin-bottom:2rem;}
+.pf-soc{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem;}
+.pf-soc a{font-family:var(--fm);font-size:.65rem;letter-spacing:.2em;color:rgba(244,237,224,.32);text-decoration:none;text-transform:uppercase;border-bottom:1px solid transparent;padding-bottom:2px;transition:all .3s;}
+.pf-soc a:hover{color:var(--gold);border-color:var(--gold);}
+.pf-copy{font-family:var(--fm);font-size:.55rem;color:rgba(244,237,224,.14);letter-spacing:.15em;}
+</style>
+</head>
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+  <p class="i-epigraph">"Chaque vie raconte une histoire. Voici la mienne."</p>
+  <div class="i-rule" id="iRule"></div>
+  <h1 class="i-title">19 YEARS<br>OF GROWTH</h1>
+  <p class="i-sub">Godwill Agbomenou</p>
+</div>
+
+<!-- LIVRE -->
+<div id="book-stage"><div id="book">
+
+<!-- PAGE 1 — LES PREMIÈRES LUMIÈRES -->
+<div class="page active" id="p1">
+  <div class="pg-bg" style="background-image:url('images/backgrounds/chapter1-bg.jpg');background-color:#1e0e05;"></div>
+  <div class="pg-tint"></div>
+  <div class="light-sweep"></div>
+  <div class="pg-spine"></div>
+  <div class="pg-ghost">1</div>
+  <div class="pg-content">
+    <div class="pg-label">Chapitre 01</div>
+    <h2 class="pg-title">Les Premières<br>Lumières</h2>
+    <div class="pg-rule"></div>
+    <div class="breath-lines">
+      <p class="breath-line">Un enfant réservé.</p>
+      <p class="breath-line">Une foi discrète.</p>
+      <p class="breath-line">Une famille aimante.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 2 — LA CLÉ -->
+<div class="page" id="p2">
+  <div class="pg-bg" style="background-image:url('images/backgrounds/chapter2-bg.jpg');background-color:#08080f;"></div>
+  <div class="pg-tint"></div>
+  <div class="pg-spine"></div>
+  <div class="pg-ghost">CEP</div>
+  <div class="pg-content">
+    <div class="pg-label">Chapitre 02</div>
+    <h2 class="pg-title">La Clé</h2>
+    <div class="pg-rule"></div>
+    <div class="typewriter-wrap">
+      <p class="typewriter" id="tw2">À 10 ans, l'obtention du CEP éveille une curiosité sans limite.</p>
+    </div>
+    <div class="key-icon">
+      <svg width="42" height="42" viewBox="0 0 42 42" fill="none">
+        <circle cx="14" cy="14" r="10" stroke="#b8860b" stroke-width="1.5" fill="none"/>
+        <circle cx="14" cy="14" r="4" fill="rgba(184,134,11,.3)" stroke="#b8860b" stroke-width="1"/>
+        <line x1="24" y1="20" x2="40" y2="34" stroke="#b8860b" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="33" y1="28" x2="33" y2="33" stroke="#b8860b" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="37" y1="31" x2="37" y2="36" stroke="#b8860b" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 3 — LES NOTES DE L'AUBE -->
+<div class="page" id="p3">
+  <div class="pg-bg" style="background-image:url('images/backgrounds/chapter3-bg.jpg');background-color:#06060e;"></div>
+  <div class="pg-tint"></div>
+  <div class="pg-spine"></div>
+  <div class="pg-content">
+    <div class="pg-label">Chapitre 03</div>
+    <h2 class="pg-title">Les Notes<br>de l'Aube</h2>
+    <div class="pg-rule"></div>
+    <p class="pg-body">Dès 9 ans, chaque mélodie était un monde.</p>
+    <div class="piano-wrap" id="pianoKeys">
+      <div class="pk-w"></div><div class="pk-b"></div>
+      <div class="pk-w"></div><div class="pk-b"></div>
+      <div class="pk-w"></div>
+      <div class="pk-w"></div><div class="pk-b"></div>
+      <div class="pk-w"></div><div class="pk-b"></div>
+      <div class="pk-w"></div><div class="pk-b"></div>
+      <div class="pk-w"></div>
+    </div>
+    <div class="staff" id="staff3">
+      <div class="staff-line"></div><div class="staff-line"></div>
+      <div class="staff-line"></div><div class="staff-line"></div>
+      <div class="staff-line"></div>
+      <div class="note" id="n0"></div><div class="note" id="n1"></div>
+      <div class="note" id="n2"></div><div class="note" id="n3"></div>
+      <div class="note" id="n4"></div><div class="note" id="n5"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 4 — LE GRAND SILENCE -->
+<div class="page" id="p4">
+  <div class="pg-bg" style="background-image:url('images/backgrounds/chapter4-bg.jpg');background-color:#0d0505;"></div>
+  <div class="pg-tint" style="background:linear-gradient(135deg,rgba(13,5,5,.93) 0%,rgba(13,5,5,.6) 50%,rgba(13,5,5,.88) 100%);"></div>
+  <div class="pg-spine"></div>
+  <div class="pg-ghost" style="-webkit-text-stroke-color:rgba(196,75,42,.13)">?</div>
+  <div class="pg-content">
+    <div class="pg-label">Chapitre 04</div>
+    <h2 class="pg-title" style="color:#e87060">Le Grand<br>Silence</h2>
+    <div class="pg-rule" style="background:var(--ember);"></div>
+    <div class="q-stage" id="qStage">
+      <div class="q-item q-active">"Qui suis-je ?"</div>
+      <div class="q-item">"Que suis-je censé accomplir ?"</div>
+      <div class="q-item">"Qui ou quoi doit être mon modèle ?"</div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 5 — LA CONFIANCE -->
+<div class="page" id="p5">
+  <div class="pg-bg" style="background-image:url('images/backgrounds/chapter5-bg.jpg');background-color:#050e08;"></div>
+  <div class="pg-tint" style="background:linear-gradient(135deg,rgba(5,10,8,.92) 0%,rgba(5,10,8,.52) 50%,rgba(5,10,8,.86) 100%);"></div>
+  <div class="pg-spine"></div>
+  <div class="pg-ghost" style="-webkit-text-stroke-color:rgba(74,124,89,.13)">✓</div>
+  <div class="pg-content">
+    <div class="pg-label">Chapitre 05</div>
+    <h2 class="pg-title">La Confiance</h2>
+    <div class="pg-rule-anim" id="rule5"></div>
+    <p class="pg-body" style="color:rgba(164,214,180,.82);">Une étape franchie,<br>la confiance s'installe.</p>
+    <div class="laurier">
+      <svg width="120" height="36" viewBox="0 0 120 36" fill="none">
+        <path d="M10 18 Q20 6 30 18 Q20 30 10 18Z" fill="none" stroke="rgba(74,124,89,.7)" stroke-width="1"/>
+        <path d="M25 18 Q35 5 45 18 Q35 31 25 18Z" fill="none" stroke="rgba(74,124,89,.7)" stroke-width="1"/>
+        <path d="M40 18 Q50 4 60 18 Q50 32 40 18Z" fill="none" stroke="rgba(74,124,89,.7)" stroke-width="1"/>
+        <path d="M110 18 Q100 6 90 18 Q100 30 110 18Z" fill="none" stroke="rgba(74,124,89,.7)" stroke-width="1"/>
+        <path d="M95 18 Q85 5 75 18 Q85 31 95 18Z" fill="none" stroke="rgba(74,124,89,.7)" stroke-width="1"/>
+        <path d="M80 18 Q70 4 60 18 Q70 32 80 18Z" fill="none" stroke="rgba(74,124,89,.7)" stroke-width="1"/>
+        <line x1="60" y1="14" x2="60" y2="24" stroke="rgba(74,124,89,.5)" stroke-width="1"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 6 — HELLO WORLD -->
+<div class="page" id="p6">
+  <div class="pg-bg" style="background-image:url('images/backgrounds/chapter6-bg.jpg');background-color:#04060f;"></div>
+  <div class="pg-tint"></div>
+  <div class="pg-spine"></div>
+  <div class="pg-content">
+    <div class="pg-label">Chapitre 06</div>
+    <h2 class="pg-title">Hello World</h2>
+    <div class="code-terminal" id="codeTerm">
+      <div class="term-bar"><div class="tdot td-r"></div><div class="tdot td-y"></div><div class="tdot td-g"></div></div>
+      <div class="cl cg">// La compétence distinctive</div>
+      <div class="cl"><span class="ck">const</span><span class="cv"> ambition</span><span class="cp"> =</span><span class="cs"> "innover"</span><span class="cp">;</span></div>
+      <div class="cl"><span class="ck">const</span><span class="cv"> mission</span><span class="cp"> =</span><span class="cs"> "construire"</span><span class="cp">;</span></div>
+      <div class="cl cg">// Hello World, voici Godwill.</div>
+      <div class="cl"><span class="cv">console</span><span class="cp">.</span><span class="ck">log</span><span class="cp">(</span><span class="cs">"Hello World"</span><span class="cp">);</span><span class="cursor" id="codeCursor"></span></div>
+    </div>
+    <p class="code-footer">"Chaque ligne écrite construisait mon futur."</p>
+  </div>
+</div>
+
+<!-- PAGE 7 — UN NOUVEL HORIZON -->
+<div class="page" id="p7">
+  <div class="pg-bg" style="background-image:url('images/backgrounds/chapter7-bg.jpg');background-color:#0c0905;"></div>
+  <div class="pg-tint"></div>
+  <div class="pg-spine"></div>
+  <div class="pg-ghost">BAC</div>
+  <div class="pg-content">
+    <div class="pg-label">Chapitre 07</div>
+    <h2 class="pg-title">Un Nouvel<br>Horizon</h2>
+    <div class="diploma">
+      <div class="diploma-corner dc-tl"></div>
+      <div class="diploma-corner dc-br"></div>
+      <p style="font-family:var(--fd);font-style:italic;color:var(--gold);font-size:1.05rem;">Un nouveau palier.</p>
+      <p style="margin-top:.4rem;color:rgba(244,237,224,.45);font-size:.9rem;">Un horizon élargi.</p>
+      <div class="diploma-seal">
+        <svg width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" fill="none" stroke="#b8860b" stroke-width="1.2"/>
+        <circle cx="18" cy="18" r="11" fill="rgba(184,134,11,.15)" stroke="#b8860b" stroke-width=".8"/>
+        <text x="18" y="22" text-anchor="middle" font-family="serif" font-size="10" fill="#b8860b">✦</text></svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 8 — CONSTRUIRE LE RÉEL -->
+<div class="page" id="p8">
+  <div class="pg-bg" style="background-image:url('images/backgrounds/chapter8-bg.jpg');background-color:#04070e;"></div>
+  <div class="pg-tint"></div>
+  <div class="blueprint-bg"></div>
+  <!-- lignes de plan animées -->
+  <div class="bp-line bl-h" style="top:30%;left:8%;transition-delay:.7s;"></div>
+  <div class="bp-line bl-h" style="top:55%;left:55%;transition-delay:1.1s;"></div>
+  <div class="bp-line bl-v" style="left:25%;top:20%;transition-delay:.9s;"></div>
+  <div class="bp-line bl-v" style="left:68%;top:35%;transition-delay:1.3s;"></div>
+  <div class="pg-spine"></div>
+  <div class="pg-ghost" style="-webkit-text-stroke-color:rgba(79,120,200,.1)">GC</div>
+  <div class="pg-content">
+    <div class="pg-label">Chapitre 08</div>
+    <h2 class="pg-title">Construire<br>le Réel</h2>
+    <div class="pg-rule"></div>
+    <p class="pg-body">"J'aime créer, innover et voir mes idées prendre vie à travers des réalisations concrètes."</p>
+    <p class="pg-body" style="color:rgba(164,214,180,.78);margin-top:.6rem;">"Je souhaite contribuer au développement de ma patrie."</p>
+  </div>
+</div>
+
+<!-- PAGE 9 — LE VISAGE ACTUEL -->
+<div class="page" id="p9">
+  <div class="pg-bg" style="background-image:url('images/backgrounds/chapter9-bg.jpg');background-color:#0e0b08;"></div>
+  <div class="pg-tint"></div>
+  <div class="pg-spine"></div>
+  <div class="pg-ghost">NOW</div>
+  <div class="pg-content">
+    <div class="pg-label">Chapitre 09</div>
+    <h2 class="pg-title">Le Visage<br>Actuel</h2>
+    <div class="pg-rule"></div>
+    <div class="badges" id="badgeContainer">
+      <span class="badge" data-i="0">Étudiant GC</span>
+      <span class="badge" data-i="1">Créateur</span>
+      <span class="badge" data-i="2">Développeur</span>
+      <span class="badge" data-i="3">Musicien</span>
+      <span class="badge" data-i="4">Visionnaire</span>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 10 — L'ÉPILOGUE -->
+<div class="page" id="p10">
+  <div class="pg-bg" style="background-image:url('images/backgrounds/chapter10-bg.jpg');background-color:#080605;"></div>
+  <div class="pg-tint" style="background:linear-gradient(135deg,rgba(8,6,5,.95) 0%,rgba(8,6,5,.6) 50%,rgba(8,6,5,.9) 100%);"></div>
+  <div class="pg-spine"></div>
+  <div class="pg-content">
+    <div class="pg-label">Chapitre 10 — Épilogue</div>
+    <div class="finale-num" data-t="19" id="finNum">19</div>
+    <div class="finale-word">YEARS OF GROWTH</div>
+    <div class="pg-rule" style="margin-top:1.2rem;"></div>
+    <p class="finale-quote">"19 années d'apprentissage. Le meilleur reste à venir."</p>
+  </div>
+</div>
+
+</div></div><!-- /book /book-stage -->
+
+<!-- HUD -->
+<div id="hud"><div id="timer-track"><div id="timer-fill"></div></div></div>
+<div id="ch-counter">01 / 10</div>
+<div id="flip-label">pages qui tournent automatiquement</div>
+
+<!-- POST-FILM -->
+<div id="post-film"><div class="pf">
+  <div class="pf-lbl">Instantanés</div>
+  <h2 class="pf-h">La Galerie</h2>
+  <div class="g-grid" id="galleryGrid"></div>
+  <div class="pf-lbl">Votre tour</div>
+  <h2 class="pf-h">Et vous,<br>que voyez-vous ?</h2>
+  <div class="pf-form">
+    <input class="pf-inp" id="pfInput" type="text" placeholder="Sa plus grande qualité et son plus grand défaut ?">
+    <br>
+    <button class="pf-btn" id="pfBtn">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:middle;margin-right:6px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.532 5.858L.057 23.43a.5.5 0 0 0 .614.614l5.57-1.475A11.953 11.953 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.7-.528-5.23-1.445l-.374-.223-3.875 1.016 1.016-3.754-.245-.389A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      Envoyer sur WhatsApp
+    </button>
+    <div class="pf-res" id="pfRes" style="display:none;">
+      <p style="color:rgba(244,237,224,.55);font-size:.9rem;">Merci ! WhatsApp s'ouvre avec votre message ✓</p>
+    </div>
+  </div>
+
+  <!-- BOUTON JOYEUX ANNIVERSAIRE -->
+  <div style="margin:4rem 0 2rem;text-align:center;">
+    <div class="pf-lbl" style="margin-bottom:1.8rem;">Un mot pour lui ?</div>
+    <a id="waHappy" href="#" target="_blank" rel="noopener"
+       style="display:inline-flex;align-items:center;gap:.75rem;
+              font-family:var(--fm);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;
+              color:var(--ink);background:linear-gradient(135deg,var(--gold-lt),var(--gold));
+              padding:1.1rem 2.6rem;border-radius:100px;text-decoration:none;
+              box-shadow:0 8px 30px rgba(184,134,11,.45),0 2px 8px rgba(0,0,0,.4);
+              transition:transform .3s,box-shadow .3s;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.532 5.858L.057 23.43a.5.5 0 0 0 .614.614l5.57-1.475A11.953 11.953 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.7-.528-5.23-1.445l-.374-.223-3.875 1.016 1.016-3.754-.245-.389A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      🎂 Souhaiter Joyeux Anniversaire à Godwill
+    </a>
+    <p style="font-family:var(--fm);font-size:.58rem;color:rgba(244,237,224,.22);letter-spacing:.15em;margin-top:1rem;">Ouvre WhatsApp avec un message pré-écrit</p>
+  </div>
+  <footer class="pf-footer">
+    <div class="pf-name">GODWILL AGBOMENOU</div>
+    <p class="pf-tag">19 Years of Growth · 2025</p>
+    <div class="pf-soc">
+      <a href="https://www.facebook.com/profile.php?id=61580625142416" target="_blank">Facebook</a>
+      <a href="https://www.instagram.com/inspirekeys2025?igsh=YzljYTk1ODg3Zg==" target="_blank">Instagram</a>
+      <a href="https://wa.me/+2290141595929" target="_blank">WhatsApp</a>
+    </div>
+    <p class="pf-copy">© 2025 Godwill AGBOMENOU — Tous droits réservés</p>
+  </footer>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+'use strict';
+/* ================================================  CONFIG  */
+const TOTAL    = 10;
+const PAGE_MS  = 5000;
+const FLIP_MS  = 1150;
+const HALF_FLIP= FLIP_MS / 2;
+
+/* ================================================  AUDIO  */
+const AE = {};
+for (let i = 1; i <= TOTAL; i++) {
+  AE[i] = new Audio(`audio/chapter${i}.mp3`);
+  AE[i].volume = 0; AE[i].preload = 'metadata';
+}
+const bgMusic  = new Audio('audio/intro_piano.mp3');
+bgMusic.loop   = true;
+bgMusic.volume = 0;
+const BG_FULL  = 0.55;
+const BG_DUCK  = 0.10;
+const BG_HIGH  = 0.45; // légèrement plus fort sur chap 10
+const CH_VOL   = 0.72;
+let curAudio   = null;
+
+function fadeAudio(el, from, to, ms, cb) {
+  const steps = 20, dt = ms / steps, dv = (to - from) / steps;
+  let v = from;
+  const id = setInterval(() => {
+    v = Math.min(Math.max(v + dv, 0), 1);
+    el.volume = v;
+    if ((dv > 0 && v >= to) || (dv < 0 && v <= to)) {
+      clearInterval(id); if (cb) cb();
+    }
+  }, dt);
+}
+function duckBg()     { fadeAudio(bgMusic, bgMusic.volume, BG_DUCK, 600); }
+function unduckBg()   { fadeAudio(bgMusic, bgMusic.volume, BG_FULL, 800); }
+function raiseBgHigh(){ fadeAudio(bgMusic, bgMusic.volume, BG_HIGH, 1200); }
+
+function playChapter(n) {
+  if (curAudio === n) return;
+  if (curAudio && AE[curAudio]) {
+    const p = AE[curAudio];
+    fadeAudio(p, p.volume, 0, 700, () => { p.pause(); p.currentTime = 0; });
+  }
+  curAudio = n;
+  const a = AE[n]; if (!a) return;
+  a.currentTime = 0; a.volume = 0;
+  duckBg();
+  a.play().then(() => fadeAudio(a, 0, CH_VOL, 700)).catch(() => {});
+}
+function stopAllChapters() {
+  if (curAudio && AE[curAudio]) {
+    const p = AE[curAudio];
+    fadeAudio(p, p.volume, 0, 700, () => { p.pause(); p.currentTime = 0; });
+  }
+  curAudio = null;
+  unduckBg();
+}
+
+/* ================================================  ÉTAT  */
+let idx = 0, flipTimer = null, rafTimer = null, tStart = 0, flipping = false;
+let qTimer = null; // timer cycle questions chap 4
+
+/* ================================================  DOM  */
+const pages     = Array.from({length:TOTAL}, (_,i) => document.getElementById(`p${i+1}`));
+const hud       = document.getElementById('hud');
+const counter   = document.getElementById('ch-counter');
+const timerFill = document.getElementById('timer-fill');
+const postFilm  = document.getElementById('post-film');
+const introEl   = document.getElementById('intro');
+
+/* ================================================  HUD BAR  */
+function startBar() {
+  tStart = performance.now();
+  cancelAnimationFrame(rafTimer);
+  timerFill.style.width = '0%';
+  timerFill.style.transition = 'none';
+  (function tick(now) {
+    const p = Math.min((now - tStart) / PAGE_MS * 100, 100);
+    timerFill.style.width = p + '%';
+    if (p < 100) rafTimer = requestAnimationFrame(tick);
+  })(tStart);
+}
+function updateHUD() {
+  counter.textContent = `${String(idx+1).padStart(2,'0')} / ${String(TOTAL).padStart(2,'0')}`;
+}
+
+/* ================================================  ANIMATIONS PAR PAGE  */
+
+/* — Chap 1 : lumière (CSS) + rien d'autre (délais CSS) — */
+
+/* — Chap 2 : typewriter déclenché par CSS transition — */
+
+/* — Chap 3 : piano + notes portée — */
+function animatePiano() {
+  const whites = [...document.querySelectorAll('#pianoKeys .pk-w')];
+  const blacks = [...document.querySelectorAll('#pianoKeys .pk-b')];
+  const all    = [];
+  // reconstituer l'ordre visuel gauche->droite
+  [0,0,1,1,2,3,3,4,4,5,5,6].forEach((wi,i) => {
+    all.push(i % 2 === 1 && i < 10 ? blacks[Math.floor(i/2)] : whites[wi]);
+  });
+  [0,2,4,5,7,9,11,1,3,6,8,10].forEach((k,i) => {
+    const el = document.querySelectorAll('#pianoKeys .pk-w, #pianoKeys .pk-b')[k];
+    if (!el) return;
+    setTimeout(() => gsap.to(el, {y:6,duration:.08,yoyo:true,repeat:1,ease:'power1.inOut'}), i * 145);
+  });
+  // faire apparaître les notes de la portée
+  const notes = document.querySelectorAll('#staff3 .note');
+  notes.forEach((n, i) => setTimeout(() => n.classList.add('visible'), 700 + i * 200));
+}
+
+/* — Chap 4 : cycle de questions — */
+function startQCycle() {
+  const items = [...document.querySelectorAll('#qStage .q-item')];
+  let qi = 0;
+  clearInterval(qTimer);
+  qTimer = setInterval(() => {
+    items[qi].classList.remove('q-active');
+    qi = (qi + 1) % items.length;
+    items[qi].classList.add('q-active');
+  }, 1450);
+}
+function stopQCycle() { clearInterval(qTimer); qTimer = null; }
+
+/* — Chap 6 : code + curseur — */
+function animateCode() {
+  const lines = document.querySelectorAll('#codeTerm .cl');
+  gsap.fromTo(lines, {opacity:0,x:-14}, {opacity:1,x:0,duration:.38,stagger:.11,ease:'power2.out',
+    onComplete: () => { document.getElementById('codeCursor').style.opacity = '1'; }
+  });
+}
+
+/* — Chap 9 : badges illuminés un par un — */
+function animateBadges() {
+  const bs = [...document.querySelectorAll('#badgeContainer .badge')];
+  bs.forEach((b,i) => setTimeout(() => b.classList.add('lit'), 400 + i * 350));
+}
+function resetBadges() {
+  document.querySelectorAll('#badgeContainer .badge').forEach(b => b.classList.remove('lit'));
+}
+
+/* — Chap 10 : volume fond légèrement plus haut — */
+function finaleEnter() {
+  setTimeout(() => document.getElementById('finNum').classList.add('lit'), 700);
+  raiseBgHigh();
+}
+
+/* ================================================  ON ENTER (dispatch)  */
+function onEnter(i) {
+  playChapter(i + 1);
+  /* réinitialiser curseur code si on revient */
+  if (i !== 5) document.getElementById('codeCursor').style.opacity = '0';
+
+  switch(i) {
+    case 2: setTimeout(animatePiano, 500); break;
+    case 3: setTimeout(startQCycle,  400); break;
+    case 5: setTimeout(animateCode,  300); break;
+    case 8: setTimeout(animateBadges,500); break;
+    case 9: finaleEnter(); break;
+  }
+}
+
+/* — quitter une page — */
+function onLeave(i) {
+  if (i === 3) stopQCycle();
+  if (i === 8) resetBadges();
+  // retirer .lit du finale si on retourne en arrière (impossible normalement)
+}
+
+/* ================================================  FLIP  */
+function flipTo(nextIdx) {
+  if (flipping) return;
+  if (nextIdx >= TOTAL) { endFilm(); return; }
+  flipping = true;
+  const outPage = pages[idx];
+  const inPage  = pages[nextIdx];
+
+  onLeave(idx);
+  outPage.classList.remove('active');
+  inPage.style.opacity = '0';
+  inPage.style.transform = 'rotateY(0deg)';
+  outPage.classList.add('flip-out');
+  inPage.classList.add('flip-in');
+
+  setTimeout(() => {
+    inPage.style.opacity = '';
+    inPage.style.transform = '';
+    inPage.classList.add('active');
+  }, HALF_FLIP);
+
+  setTimeout(() => {
+    outPage.classList.remove('flip-out');
+    inPage.classList.remove('flip-in');
+    idx = nextIdx;
+    updateHUD();
+    onEnter(idx);
+    flipping = false;
+    scheduleNext();
+  }, FLIP_MS + 60);
+}
+
+function scheduleNext() {
+  clearTimeout(flipTimer);
+  startBar();
+  flipTimer = setTimeout(() => flipTo(idx + 1), PAGE_MS);
+}
+
+/* ================================================  FIN DU FILM  */
+function endFilm() {
+  flipping = false;
+  hud.classList.remove('on');
+  counter.classList.remove('on');
+  document.getElementById('flip-label').style.opacity = '0';
+  stopAllChapters();
+  gsap.to(pages[idx], {
+    opacity:0, duration:1.4, ease:'power2.inOut',
+    onComplete: () => {
+      pages[idx].classList.remove('active');
+      buildGallery();
+      postFilm.classList.add('on');
+      gsap.from('.pf', {opacity:0, y:36, duration:1.2, ease:'power3.out'});
+    }
+  });
+}
+
+/* ================================================  GALERIE  */
+function buildGallery() {
+  const grid = document.getElementById('galleryGrid');
+  if (grid.children.length) return;
+  for (let i = 1; i <= 8; i++) {
+    const d = document.createElement('div'); d.className = 'g-item';
+    const img = document.createElement('img');
+    img.src = `images/gallery/photo${i}.jpg`; img.alt = `Photo ${i}`; img.loading = 'lazy';
+    img.onerror = function() {
+      this.parentNode.innerHTML = `<div class="g-ph"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><span>photo${i}.jpg</span></div>`;
+    };
+    d.appendChild(img); grid.appendChild(d);
+  }
+}
+
+/* ================================================  FORMULAIRE + WHATSAPP  */
+const WA_NUM = '2290141595929'; // numéro sans + ni espaces
+
+/* Bouton "Envoyer sur WhatsApp" — transmet la saisie */
+document.getElementById('pfBtn').addEventListener('click', () => {
+  const val = document.getElementById('pfInput').value.trim();
+  if (!val) return;
+  // Construire le message
+  const msg = `Bonjour Godwill 👋\n\nJe viens de regarder ton site "19 Years of Growth" et voici ce que je vois en toi :\n\n${val}\n\nContinue à briller ! 🌟`;
+  const url = `https://wa.me/${WA_NUM}?text=${encodeURIComponent(msg)}`;
+  // Montrer le feedback + ouvrir WhatsApp
+  const r = document.getElementById('pfRes');
+  r.style.display = 'block';
+  gsap.from(r, {opacity:0, x:-18, duration:.5});
+  setTimeout(() => window.open(url, '_blank'), 400);
+});
+
+/* Bouton "Joyeux Anniversaire" — message pré-écrit */
+(function() {
+  const msg = [
+    "🎉🎂 Joyeux Anniversaire Godwill ! 🎂🎉",
+    "",
+    "19 ans — 19 années de croissance, de foi, de musique, de code et d'ambition.",
+    "Je viens de découvrir ton histoire à travers ton site « 19 Years of Growth »",
+    "et je suis impressionné(e) par le chemin parcouru.",
+    "",
+    "Que cette nouvelle année soit le début du meilleur chapitre de ta vie.",
+    "Le meilleur reste à venir ! 🚀✨",
+    "",
+    "— Via ton site anniversaire"
+  ].join("\n");
+  const url = `https://wa.me/${WA_NUM}?text=${encodeURIComponent(msg)}`;
+  document.getElementById('waHappy').href = url;
+  document.getElementById('waHappy').addEventListener('mouseenter', function() {
+    this.style.transform = 'translateY(-3px)';
+    this.style.boxShadow = '0 14px 40px rgba(184,134,11,.6),0 4px 12px rgba(0,0,0,.5)';
+  });
+  document.getElementById('waHappy').addEventListener('mouseleave', function() {
+    this.style.transform = '';
+    this.style.boxShadow = '0 8px 30px rgba(184,134,11,.45),0 2px 8px rgba(0,0,0,.4)';
+  });
+})();
+
+/* ================================================  INTRO  */
+const tl = gsap.timeline({
+  onComplete: () => {
+    gsap.to(introEl, {opacity:0, duration:1.3, ease:'power2.inOut',
+      onComplete: () => { introEl.style.display = 'none'; launchFilm(); }
+    });
+  }
+});
+tl
+  .fromTo('.i-epigraph', {opacity:0}, {opacity:1, duration:2, ease:'power2.inOut'})
+  .to('#iRule', {
+    width:'80px', opacity:1, duration:.9, ease:'power2.out',
+    onStart: () => { bgMusic.volume = 0.6; bgMusic.play().catch(()=>{}); }
+  }, '-=0.4')
+  .fromTo('.i-title',
+    {opacity:0, y:52, letterSpacing:'0.28em'},
+    {opacity:1, y:0,  letterSpacing:'0.12em', duration:2, ease:'expo.out'}, '-=0.3')
+  .fromTo('.i-sub',
+    {opacity:0, y:18},
+    {opacity:1, y:0, duration:1.4, ease:'power3.out'}, '-=0.8')
+  .to({}, {duration:2.6});
+
+/* ================================================  LAUNCH  */
+function launchFilm() {
+  hud.classList.add('on');
+  counter.classList.add('on');
+  updateHUD();
+  onEnter(0);
+  fadeAudio(bgMusic, bgMusic.volume, BG_DUCK, 800);
+  gsap.fromTo(pages[0],
+    {opacity:0, rotateY:18},
+    {opacity:1, rotateY:0, duration:1.3, ease:'expo.out',
+     onComplete: () => scheduleNext()}
+  );
+}
+</script>
+</body>
+</html>
